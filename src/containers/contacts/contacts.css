@@ -1,0 +1,93 @@
+/* Контейнер секции */
+.vet__contacts {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.vet__contacts-heading {
+  text-align: left;
+  margin-bottom: 2rem;
+}
+.vet__contacts-heading h1 {
+  font-family: var(--font-family);
+  font-weight: 800;
+  font-size: 62px;
+  line-height: 75px;
+  letter-spacing: -2.48px;
+}
+
+/* Две колонки: контакты + карта */
+.vet__contacts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px;
+}
+
+/* Карточка с контактами */
+.contacts-card {
+  padding: 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25) inset,
+              0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Список контактов */
+.contacts-list { margin: 0; padding: 0; list-style: none; }
+.contacts-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.contacts-item:last-child { border-bottom: 0; }
+
+.contacts-ic {
+  font-size: 22px;
+  color: var(--h3-color, #93c5fd);
+  flex: 0 0 auto;
+}
+
+/* Ссылки и текст */
+.contacts-link, .contacts-text {
+  font-family: var(--font-family);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-text, #cbd5e1);
+  text-decoration: none;
+  word-break: break-word;
+}
+.contacts-link:hover { text-decoration: underline; }
+
+/* Карта — оставляем прежний внешний вид и высоты */
+.contacts-map {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+  background: #0b1620;
+}
+
+/* ВАЖНО: одинаковая высота и для iframe, и для div (JS-API) */
+.contacts-map iframe,
+.contacts-map > div {
+  display: block;
+  width: 100%;
+  height: 420px; /* как было */
+  border: 0;
+}
+
+/* Адаптив */
+@media screen and (max-width: 1024px) {
+  .vet__contacts-grid { grid-template-columns: 1fr; }
+  .contacts-map iframe, .contacts-map > div { height: 380px; }
+}
+
+@media screen and (max-width: 550px) {
+  .vet__contacts-heading h1 { font-size: 28px; line-height: 38px; }
+  .contacts-link, .contacts-text { font-size: 16px; }
+  .contacts-map iframe, .contacts-map > div { height: 320px; }
+}

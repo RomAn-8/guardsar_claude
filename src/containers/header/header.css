@@ -1,0 +1,255 @@
+.vet__header {
+    display: flex;
+    flex-direction: row;
+}
+
+.vet__header-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    margin-right: 5rem;
+}
+
+.vet__header-content h1 {
+    font-family: var(--font-family);
+    font-weight: 800;
+    font-size: 54px;
+    line-height: 75px;
+    letter-spacing: -0.155rem;
+    /* аккуратные переносы заголовка (улучшает восприятие LCP-текста) */
+    text-wrap: balance;
+}
+
+.vet__header-content p {
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: normal;
+    color: var(--color-text);
+    margin-top: 1.5rem;
+}
+
+.vet__header-content__input {
+    width: 100%;
+    margin: 2rem 0 1rem;
+    display: flex;
+    flex-direction: row;
+}
+
+/* === КНОПКА/ССЫЛКА: рекомендованный вариант — естественная ширина === */
+.vet__header-content__input :is(button, a.btn-consult) {
+    /* не растягиваем на фиксированную долю контейнера */
+    flex: 0 0 auto;
+    width: auto;
+
+    min-height: 50px;
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: 22px;
+    line-height: normal;
+
+    background: #ee1928;
+    border-radius: 5px;
+    border: none;
+    padding: 0.5rem 1rem;
+    color: #FFF;
+    cursor: pointer;
+    outline: none;
+
+    /* чтобы <a> выглядела как кнопка */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* заголовок в кнопке — первая буква заглавная, остальные как есть */
+.btn-title{
+    text-transform: none !important;
+}
+
+/* Иконка трубки справа */
+.vet__header-content__input .phone-icon{
+    font-size: 1.1em;
+    margin-left: .6rem;
+    line-height: 1;
+    vertical-align: middle;
+    transform: translateY(1px);
+}
+
+.vet__header-content__people {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: row;
+    margin-top: 3.2rem;
+}
+
+.vet__header-content__people img {
+    width: 181.786px;
+    height: 38px;
+}
+
+.vet__header-content__people p {
+    margin: 0 0 0 1rem;
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: 12px;
+    color: #FFF;
+    text-align: center;
+}
+
+/* ====== Медиа справа: резервируем место и сохраняем пропорции ====== */
+.vet__header-image {
+    flex: 0.84;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* резерв под картинку, чтобы не было скачков макета */
+    aspect-ratio: 47 / 28;  /* 940x560 */
+    width: 100%;
+}
+
+.vet__header-image img {
+    width: 100%;
+    height: auto;   /* было 100%; убираем искажение, держим пропорции */
+    display: block;
+}
+
+/* Поднимаем картинку на десктопе (как было) */
+@media screen and (min-width: 1051px){
+  .vet__header-image{
+    margin-top: -40px;
+  }
+}
+@media screen and (min-width: 1440px){
+  .vet__header-image{
+    margin-top: -90px;
+  }
+}
+
+/* Адаптивные правки размеров кнопки — сохранил твои breakpoints */
+@media screen and (max-width: 1389.60px) {
+    .vet__header-content__input :is(button, a.btn-consult) {
+        font-size: 22px;
+    }
+}
+
+@media screen and (max-width: 1050px) {
+    .vet__header {
+        flex-direction: column;
+    }
+    .vet__header-content {
+        margin: 0 0 3rem;
+    }
+    .vet__header-image{
+        margin-top: 0;
+    }
+}
+
+@media screen and (max-width: 650px) {
+    .vet__header h1 {
+        font-size: 48px;
+        line-height: 60px;
+    }
+    .vet__header p {
+        font-size: 18px;
+        line-height: 24px;
+    }
+    .vet__header-content__people {
+        flex-direction: column;
+    }
+    .vet__header-content__people p {
+        margin: 0;
+    }
+    .vet__header-content__input :is(button, a.btn-consult) {
+        font-size: 18px;
+        line-height: 24px;
+    }
+}
+
+@media screen and (max-width: 490px) {
+    .vet__header-content h1 {
+        font-size: 36px;
+        line-height: 48px;
+    }
+    .vet__header-content p {
+        font-size: 14px;
+        line-height: 24px;
+    }
+    .vet__header-content__input :is(button, a.btn-consult) {
+        font-size: 14px;
+        line-height: 16px;
+    }
+}
+
+/* ===================================================================== */
+/*               «ЖИВАЯ» КНОПКА (ТОЛЬКО ДЛЯ HEADER)                      */
+/* ===================================================================== */
+
+/* БАЗА: плавные переходы и подготовка к анимации */
+.vet__header-content__input :is(button, a.btn-consult){
+  position: relative;
+  transition: transform .2s ease, box-shadow .25s ease, filter .25s ease;
+  will-change: transform, box-shadow, filter;
+}
+
+/* Наведение — лёгкое «поднятие» и подсветка */
+.vet__header-content__input :is(button, a.btn-consult):hover{
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 24px rgba(238, 25, 40, .28),
+    0 2px  8px rgba(0, 0, 0, .35);
+}
+
+/* Фокус с клавиатуры — аккуратный контур и подсветка */
+.vet__header-content__input :is(button, a.btn-consult):focus-visible{
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,.15),
+    0 0 0 6px rgba(238,25,40,.45),
+    0 12px 28px rgba(238,25,40,.35);
+}
+
+/* Нажатие — небольшое «утопление» и затемнение */
+.vet__header-content__input :is(button, a.btn-consult):active{
+  transform: translateY(0);
+  filter: brightness(.96);
+  box-shadow:
+    inset 0 4px 14px rgba(0,0,0,.22),
+    0 3px 8px rgba(0,0,0,.25);
+}
+
+/* Опциональный «блик» — деликатный глянец сверху */
+.vet__header-content__input :is(button, a.btn-consult)::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255,255,255,.18) 0%,
+      rgba(255,255,255,0) 42%
+    );
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.vet__header-content__input :is(button, a.btn-consult):hover::after,
+.vet__header-content__input :is(button, a.btn-consult):focus-visible::after{
+  opacity: .6;
+}
+
+/* Уважение к настройкам пользователя: без анимаций */
+@media (prefers-reduced-motion: reduce){
+  .vet__header-content__input :is(button, a.btn-consult){
+    transition: none;
+  }
+}

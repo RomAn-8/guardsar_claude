@@ -1,0 +1,187 @@
+/* ====== Переменные и базовая тема ====== */
+:root{
+  --font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Noto Sans','Liberation Sans',sans-serif;
+
+  --color-bg:#040C18;
+  --color-card:#031B34;
+  --color-text:#81AFDD;
+
+  --gradient:linear-gradient(90deg,#EEF4FF 0%, #CBD8E8 52%, #8FA2B9 100%);
+
+  /* тени и рамки */
+  --shadow:0 16px 40px rgba(0,0,0,.35);
+  --border:1px solid rgba(255,255,255,.22);
+}
+
+/* ====== Сбросы/база ====== */
+*{ box-sizing:border-box }
+html,body{ min-height:100% }
+body{
+  margin:0;
+  background:var(--color-bg);
+  color:#fff;
+  font-family:var(--font-family);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* ====== Контейнеры ====== */
+.wrap{
+  max-width:900px;
+  margin-inline:auto;
+  padding: clamp(16px, 3vw, 24px);
+}
+
+.card{
+  background:var(--color-card);
+  border-radius:16px;
+  padding: clamp(20px, 3.6vw, 28px);
+  box-shadow:var(--shadow);
+}
+
+/* ====== Шапка карточки ====== */
+.card__head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:0 0 12px;
+  flex-wrap:wrap;           /* позволяет кнопке переноситься вниз */
+}
+.card__head h1{
+  margin:0;                 /* убираем внешний отступ внутри шапки */
+  flex:1 1 auto;            /* заголовок занимает доступное место */
+  min-width:0;              /* корректные переносы внутри flex */
+}
+.card__home{
+  margin-left:auto;         /* остаётся справа, пока хватает места */
+  white-space:nowrap;
+  flex:0 0 auto;
+  margin-top:8px;           /* если кнопка ушла на новую строку */
+}
+
+/* ====== Типографика ====== */
+h1{
+  margin:0 0 12px;
+  font-size: clamp(26px, 2.1vw + 18px, 32px);
+  line-height:1.2;
+  background:var(--gradient);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  color:transparent;
+
+  /* По умолчанию — НЕ дробим слова дефисами на широких экранах */
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+h2{
+  font-size: clamp(18px, 1.2vw + 14px, 20px);
+  margin:20px 0 10px;
+}
+p,li{
+  color:var(--color-text);
+  font-size: clamp(15px, 0.6vw + 13px, 16px);
+  line-height:1.65;
+  margin:0 0 12px;
+}
+ul{ padding-left:20px }
+a{ color:#cfe2ff }
+
+.muted{
+  font-size:13px;
+  color:#9fb8db;
+}
+/* чтобы длинные URL не «уезжали» за край */
+.muted a{
+  overflow-wrap:anywhere;
+  word-break:break-word;
+}
+
+/* ====== Кнопки ====== */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+
+  padding:12px 18px;
+  border-radius:14px;
+  text-decoration:none;
+
+  font-weight:800;
+  line-height:1;
+  letter-spacing:.2px;
+
+  background:#0d2a4b;
+  color:#fff;
+  border: var(--border);
+
+  min-height:44px;   /* удобство на тач-экранах */
+  min-width:44px;
+
+  transition: transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+}
+.btn--light{ color:#fff; }
+.btn:hover{ box-shadow:0 6px 18px rgba(0,0,0,.25) }
+.btn:active{ transform:translateY(1px) }
+.btn:focus-visible{
+  outline:2px solid #9cc2ff;
+  outline-offset:2px;
+}
+
+/* Нижний блок с действиями */
+.actions{
+  margin-top:16px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+/* ====== Мобильные корректировки ====== */
+@media (max-width: 560px){
+  .card{ border-radius:14px }
+
+  /* на телефонах — шапка в колонку */
+  .card__head{ 
+    flex-direction: column; 
+    align-items: flex-start; 
+    gap:10px; 
+  }
+  .card__home{
+    margin-left:0;
+    align-self:flex-start;
+    white-space:nowrap;
+    margin-top:0;           /* в колонке отступ не нужен */
+  }
+
+  /* Включаем «жёсткие» переносы только на узких экранах */
+  h1{
+    overflow-wrap:anywhere;
+    word-break:break-word;  /* fallback */
+    hyphens:auto;
+    -webkit-hyphens:auto;
+  }
+
+  .btn{ padding:10px 16px; border-radius:12px }
+}
+
+@media (max-width: 400px){
+  .btn{ padding:9px 14px }
+}
+
+/* Сверх-узкие экраны (iPhone SE/старые Android) */
+@media (max-width: 360px){
+  h1{ font-size:22px; line-height:1.25; }
+  .card{ padding:16px; }
+}
+
+/* ====== Печать ====== */
+@media print{
+  body{ background:#fff; color:#000 }
+  .card{ box-shadow:none; border:1px solid #e5e7eb; background:#fff }
+  h1{ background:none; -webkit-text-fill-color:inherit; color:#000 }
+  .btn, .actions{ display:none } /* кнопки на печати не нужны */
+}

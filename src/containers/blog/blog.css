@@ -1,0 +1,48 @@
+.vet__blog {
+    display: flex;
+    flex-direction: column;
+}
+
+.vet__blog-heading {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 2.5rem; /* было 5rem — стало компактнее */
+}
+
+.vet__blog-heading h1 {
+    font-family: var(--font-family);
+    font-weight: 800;
+    font-size: 62px;
+    line-height: 75px;
+    letter-spacing: -2.48px;
+}
+
+.vet__blog-container {
+    display: flex;
+    flex-direction: row;
+}
+
+.vet__blog-container_group {
+   flex: 1;
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: 24px; /* было 2rem — оставили эквивалент */
+}
+
+/* промежуточный брейкпоинт: 2 колонки на планшете */
+@media screen and (max-width: 1024px) {
+  .vet__blog-container_group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 990px) {
+    .vet__blog-container { flex-direction: column-reverse; }
+}
+
+/* на мобиле — 1 колонка */
+@media screen and (max-width: 800px) {
+    .vet__blog-container_group { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+}
+
+@media screen and (max-width: 550px) {
+    .vet__blog-heading h1 { font-size: 28px; line-height: 38px; }
+}

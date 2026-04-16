@@ -1,0 +1,263 @@
+.vet__footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--color-footer);
+}
+
+.vet__footer-heading {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.vet__footer-heading h1 {
+    font-family: var(--font-family);
+    font-weight: 800;
+    /* fluid-типографика: аккуратно уменьшаем на узких, не теряя «премиальности» */
+    font-size: clamp(27px, 4vw + 14px, 62px);
+    line-height: clamp(38px, 4.5vw + 18px, 75px);
+    text-align: center;
+    letter-spacing: -2.48px;
+}
+
+.vet__footer-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 1rem;
+    border: 1px solid #FFF;
+    text-align: center;
+    margin-bottom: 5rem;
+    cursor: pointer;
+}
+
+.vet__footer-btn p {
+    font-family: var(--font-family);
+    font-size: 17px;
+    line-height: normal;
+    color: #FFF;
+    font-weight: 400;
+    word-spacing: 2px;
+}
+
+/* Ссылка-кнопка внутри p в футере */
+.footer-call-link{
+    color: inherit;
+    text-decoration: none;
+}
+
+.vet__footer-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    flex-direction: row;
+    width: 100%;
+    text-align: left;
+    gap: 0 0; /* явное объявление — можно играться при желании */
+}
+
+.vet__footer-links div {
+    width: 250px;
+    margin: 1rem;
+}
+
+/* БАЗА */
+.vet__footer-links_logo {
+    display: flex;
+    flex-direction: column;
+    transform: translateY(-30px); /* поднимем блок бренда, как у тебя */
+}
+
+/* Старое правило ограничиваем только на «старые» лого без класса .footer-logo */
+.vet__footer-links_logo > img:not(.footer-logo) {
+    width: 178px;
+    height: 28px;
+    margin-bottom: 0;
+}
+
+/* строка «логотип + ЧОП «ФИЛЛ»» */
+.footer-brand-row{
+  display: flex;
+  align-items: center;
+  gap: 0px;
+  margin: 0;
+}
+
+/* Логотип */
+.footer-logo{
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+}
+
+/* «ЧОП «ФИЛЛ»» */
+.footer-brand__title{
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-family);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.05;
+  white-space: nowrap;
+  letter-spacing: .3px;
+  margin-left: -7px;   /* ближе к логотипу */
+}
+
+/* Слоган — теперь без !important и на всю ширину блока */
+.footer-slogan{
+  margin: -15px 0 0;
+  padding-left: 10px;
+  width: 100%;
+  display: block;
+
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: 11px;
+}
+
+.vet__footer-links_logo p {
+    font-family: var(--font-family);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    color: #FFF;
+}
+
+.vet__footer-links_div {
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+}
+
+.vet__footer-links_div h4 {
+    font-family: var(--font-family);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    color: #FFF;
+    margin-bottom: 1rem;
+}
+
+.vet__footer-links_div p {
+    font-family: var(--font-family);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    color: #FFF;
+    margin: 0.5rem 0;
+    cursor: pointer;
+    word-break: break-word;
+}
+
+.vet__footer-copyright {
+    margin-top: 1rem;
+    text-align: center;
+    width: 100%;
+}
+
+.vet__footer-copyright {
+    font-family: var(--font-family);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    color: #FFF;
+}
+
+.ScrollToTop {
+    right: 10px !important;
+    background:  var(--gradient-text) !important;
+    opacity: 0.68;
+}
+
+/* Небольшой отступ и аккуратная ссылка под колонками */
+.vet__footer-legal{
+  width: 100%;
+  margin-top: 2rem;
+  text-align: center;
+}
+.footer-legal__link{
+  font-family: var(--font-family);
+  font-size: 12px;
+  color: #ffffff;
+  text-decoration: none;
+}
+.footer-legal__link:hover{
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+
+/* ===================== */
+/*       Адаптив         */
+/* ===================== */
+
+@media screen and (max-width: 850px) {
+    /* заголовок уже «fluid», отдельное правило можно опустить */
+    .vet__footer-btn { margin-bottom: 4rem; }
+}
+
+@media screen and (max-width: 700px){
+    /* блок бренда чуть ниже, чтобы не прилипал к верху */
+    .vet__footer-links_logo{ transform: translateY(-18px); }
+
+    .footer-brand__title{ font-size: 18px; margin-left: 3px; }
+    .footer-logo{ width: 50px; height: 50px; }
+
+    /* колонки — половинками, чтобы не казалось тесным, если ширины хватает */
+    .vet__footer-links div {
+        width: calc(50% - 2rem);
+        margin: 0.75rem 1rem;
+    }
+
+    /* кнопка — меньше воздуха под ней */
+    .vet__footer-btn { margin-bottom: 3rem; }
+}
+
+@media screen and (max-width: 550px) {
+    .vet__footer-links div {
+        width: 100%;
+        margin: 0.6rem 0;
+    }
+    .vet__footer-btn p { font-size: 14px; line-height: 20px; }
+}
+
+@media screen and (max-width: 400px) {
+    /* заголовок уже «fluid», дополнительный даунскейл не обязателен */
+}
+
+/* =============================== */
+/* Кликабельные бренд-ссылки в ФУТЕРЕ */
+/* =============================== */
+.footer-logo-link{
+  display: inline-block;           /* фокус-обводка по картинке */
+}
+
+.footer-brand__title-link{
+  display: inline-block;           /* корректный фокус и hit-area */
+  color: inherit;                  /* цвет как у текста */
+  text-decoration: none;           /* без подчёркивания */
+}
+
+/* лёгкий hover */
+.footer-brand__title-link:hover{
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* доступность: заметный фокус клавиатурой */
+.footer-brand__title-link:focus-visible,
+.footer-logo-link:focus-visible{
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,.18),
+    0 0 0 6px rgba(238,25,40,.55);
+  border-radius: 6px;
+}

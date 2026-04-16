@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test *)",
+      "Bash(curl *)",
+      "Bash(npx --version)",
+      "Bash(npx playwright *)"
+    ]
+  }
+}

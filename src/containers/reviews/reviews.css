@@ -1,0 +1,98 @@
+.vet__reviews-container {
+  color: #FFF;
+  border-radius: 20px;
+}
+
+/* Заголовок секции */
+.vet__reviews-heading {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+.vet__reviews-heading h1 {
+  font-family: var(--font-family);
+  font-weight: 800;
+  font-size: 62px;
+  line-height: 75px;
+  letter-spacing: -2.48px;
+  text-align: center;
+}
+
+/* Аватар над карточкой */
+.vet__reviews-container_reviews-image {
+  height: 130px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.vet__reviews-container_reviews-image img {
+  margin-top: 83px; /* безопасная «подвеска» аватара */
+}
+
+/* Контент карточки — «карман» сверху под аватар */
+.vet__reviews-container_reviews-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;           /* текстовый блок влево */
+  gap: 8px;
+  padding: 3.75rem 1.5rem 2.25rem;   /* ↑ верхний padding под аватар */
+  background-color: var(--color-footer);
+  font-family: var(--font-family);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 10px 30px rgba(0,0,0,0.25),
+    0 10px 24px rgba(0,0,0,0.25);
+}
+
+/* Имя + инициал — по центру */
+.vet__reviews-container_reviews-content h3 {
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  color: #FFF;
+  text-align: center;
+  align-self: center;                /* центрируем заголовок внутри карточки */
+}
+
+/* Основной текст — слева */
+.vet__reviews-container_reviews-content p {
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-text);
+  text-align: left;
+  max-width: 720px;
+}
+
+/* Ровные зазоры между слайдами */
+.slick-slide > div {
+  margin: 0 10px;
+}
+
+/* Адаптив */
+@media screen and (max-width: 1000px) {
+  .vet__reviews-heading h1 {
+    font-size: 48px;
+    line-height: 56px;
+  }
+}
+
+@media screen and (max-width: 650px) {
+  .vet__reviews-heading h1 {
+    font-size: 36px;
+    line-height: 42px;
+  }
+  .vet__reviews-container_reviews-content {
+    padding: 3rem 1rem 1.75rem;
+  }
+  .vet__reviews-container_reviews-content h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .vet__reviews-container_reviews-content p {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+}

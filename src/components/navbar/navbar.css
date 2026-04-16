@@ -1,0 +1,274 @@
+.vet__navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* компактнее сверху, вплотную к topbar */
+    padding: .3rem 6rem .9rem;
+    margin-top: 0;
+}
+
+.vet__navbar-links{
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.vet__navbar-links_logo {
+    margin-right: 1rem;
+}
+
+.vet__navbar-links_container {
+    display: flex;
+    flex-direction: row;
+}
+
+.vet__navbar-cons {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.vet__navbar-links_container p,
+.vet__navbar-cons p,
+.vet__navbar-menu_container p {
+    color: #fff;
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 25px;
+    margin: 0 1rem;
+    cursor: pointer;
+}
+
+/* === КНОПКА / ССЫЛКА КОНСУЛЬТАЦИИ === */
+/* Было только для button — теперь то же самое и для <a class="btn-consult"> */
+.vet__navbar-cons :is(button, a.btn-consult),
+.vet__navbar-menu_container-links-cons :is(button, a.btn-consult) {
+    padding: 0.5rem 1rem;
+    color: #fff;
+    background: #ee1928;
+    font-family: var(--font-family);
+    font-weight: 500;
+    font-size: 18px; 
+    line-height: 25px;
+    border-radius: 5px;
+    border: 0;
+    outline: none;
+    cursor: pointer;
+    margin-left: 0.5rem;
+
+    /* чтобы <a> выглядела как кнопка */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    text-decoration: none;   /* убираем подчёркивание у ссылки */
+    white-space: nowrap;
+}
+
+/* Иконка трубки рядом с текстом (и для button, и для ссылки) */
+.vet__navbar-cons :is(button, a.btn-consult) .phone-icon,
+.vet__navbar-menu_container-links-cons :is(button, a.btn-consult) .phone-icon{
+  font-size: 1.05em;      /* пропорционально тексту */
+  margin-left: .55rem;    /* отступ от слова */
+  line-height: 1;
+  vertical-align: middle;
+  transform: translateY(1px); /* чутка опустить для ровной линии */
+}
+
+/* Текст именно с заглавной первой буквой (если где-то глобально стоит uppercase) */
+.btn-title{
+  text-transform: none !important;
+  letter-spacing: .02em; /* можно убрать, если не нужно */
+}
+
+.vet__navbar-menu {
+    margin-left: 1rem;
+    display: none;
+    position: relative;
+}
+
+.vet__navbar-menu svg {
+    cursor: pointer;
+}
+
+.vet__navbar-menu_container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    flex-direction: column;
+
+    text-align: end;
+    background: var(--color-footer);
+    padding: 2rem;
+    position: absolute;
+    top: 40px;
+    right: 0;
+    margin-top: 1rem;
+    min-width: 210px;
+    border-radius: 5px;
+    box-shadow: 0 0 5 rgba(0,0,0,0.2);
+}
+
+.vet__navbar-menu_container p {
+    margin: 1rem 0;
+}
+
+.vet__navbar-menu_container-links-cons {
+    display: none;
+}
+
+/* скрываем пункты в десктопном контейнере, показываем бургер */
+@media screen and (max-width: 1050px) {
+    .vet__navbar-links_container { display: none; }
+    .vet__navbar-menu { display: flex; }
+}
+
+/* БЫЛО 2rem 4rem — из-за этого шапка получалась высокой.
+   Делаем компактные отступы на планшетах/мобилках */
+@media screen and (max-width: 700px) {
+    .vet__navbar {
+        padding: .6rem 1.5rem .75rem;  /* top | sides | bottom */
+    }
+}
+
+@media screen and (max-width: 582px) {
+    /* уменьшение размера — теперь и для ссылки, и для кнопки */
+    .vet__navbar-cons :is(button, a.btn-consult) {
+        padding: 0.5rem 1rem;
+        font-size: 16px;
+        line-height: 24px;
+    }
+}
+
+@media screen and (max-width: 558.40px) {
+    .vet__navbar {
+        padding: .6rem 1.5rem .7rem;   /* было 2rem; ещё плотнее */
+    }
+
+    .vet__navbar-cons { display: none; }
+    .vet__navbar-menu_container { top: 20px; }
+    .vet__navbar-menu_container-links-cons { display: block; }
+}
+
+/* ===================== Кликабельный бренд-блок ====================== */
+.vet__navbar-brand{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  margin-right: 2rem;
+  gap:4px;
+}
+.brand-link{ text-decoration:none; }
+
+.brand__title{
+  color:#fff;
+  font-family: var(--font-family);
+  font-weight:800;
+  font-size: 22px;
+  letter-spacing:.3px;
+  line-height:1.05;
+  white-space: nowrap;
+}
+.brand__subtitle{
+  color:#9fb3c8;
+  font-family: var(--font-family);
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform: uppercase;
+  line-height:1;
+}
+
+/* поджимаем логотип */
+.vet__navbar-links_logo img{
+  width:100px;
+  height:100px;
+  object-fit:contain;
+}
+
+/* Адаптив: уменьшаем типографику и логотип */
+@media screen and (max-width:1050px){
+  .brand__title{ font-size:20px; }
+  .vet__navbar-links_logo img{ width:48px; height:48px; }
+}
+
+/* На узких: бренд остаётся видимым и кликабельным, просто компактнее */
+@media screen and (max-width:700px){
+  .vet__navbar-brand{ display:flex; margin-left: 8px; }
+  .brand__title{ font-size:18px; }
+  .brand__subtitle{ font-size:11px; }
+}
+
+/* Очень узкие — ещё компактнее, но не скрываем */
+@media screen and (max-width:558px){
+  .brand__title{ font-size:16px; }
+  .brand__subtitle{ font-size:10px; }
+}
+
+/* ===================================================================== */
+/*                 «ЖИВАЯ» КНОПКА (ТОЛЬКО ДЛЯ NAVBAR)                    */
+/* ===================================================================== */
+
+/* База: плавные переходы, без изменения внешнего вида */
+.vet__navbar-cons :is(button, a.btn-consult),
+.vet__navbar-menu_container-links-cons :is(button, a.btn-consult){
+  position: relative;
+  transition: transform .2s ease, box-shadow .25s ease, filter .25s ease;
+  will-change: transform, box-shadow, filter;
+}
+
+/* Hover-эффекты только там, где есть курсор (ПК/ноут) */
+@media (hover: hover) and (pointer: fine){
+  .vet__navbar-cons :is(button, a.btn-consult):hover,
+  .vet__navbar-menu_container-links-cons :is(button, a.btn-consult):hover{
+    transform: translateY(-1px);
+    box-shadow:
+      0 10px 24px rgba(238, 25, 40, .28),
+      0 2px  8px rgba(0, 0, 0, .35);
+  }
+
+  /* Деликатный блик */
+  .vet__navbar-cons :is(button, a.btn-consult)::after,
+  .vet__navbar-menu_container-links-cons :is(button, a.btn-consult)::after{
+    content:"";
+    position:absolute; inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+    background: linear-gradient(to bottom, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 42%);
+    opacity:0;
+    transition: opacity .25s ease;
+  }
+  .vet__navbar-cons :is(button, a.btn-consult):hover::after,
+  .vet__navbar-menu_container-links-cons :is(button, a.btn-consult):hover::after{
+    opacity:.6;
+  }
+}
+
+/* Доступность: фокус с клавиатуры — контур и подсветка */
+.vet__navbar-cons :is(button, a.btn-consult):focus-visible,
+.vet__navbar-menu_container-links-cons :is(button, a.btn-consult):focus-visible{
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,.15),
+    0 0 0 6px rgba(238,25,40,.45),
+    0 12px 28px rgba(238,25,40,.35);
+}
+
+/* Нажатие — небольшое «утопление» и затемнение */
+.vet__navbar-cons :is(button, a.btn-consult):active,
+.vet__navbar-menu_container-links-cons :is(button, a.btn-consult):active{
+  transform: translateY(0);
+  filter: brightness(.96);
+  box-shadow:
+    inset 0 4px 14px rgba(0,0,0,.22),
+    0 3px 8px rgba(0,0,0,.25);
+}
+
+/* Уважение к настройкам пользователя: без анимаций */
+@media (prefers-reduced-motion: reduce){
+  .vet__navbar-cons :is(button, a.btn-consult),
+  .vet__navbar-menu_container-links-cons :is(button, a.btn-consult){
+    transition: none;
+  }
+}

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8"/>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://api-maps.yandex.ru" crossorigin>
+    <link rel="preconnect" href="https://yandex.ru" crossorigin>
+    <link rel="preconnect" href="https://mc.yandex.ru" crossorigin>
+    <link rel="preconnect" href="https://yastatic.net" crossorigin>
+
+    <!-- Google Fonts: Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- preload + onload = без блокировки рендера -->
+    <link rel="preload"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
+          as="style">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
+          media="print" onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap">
+    </noscript>
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://guardsar.ru/">
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.svg?v=1" type="image/svg+xml">
+    <link rel="alternate icon" href="/favicon-32.png?v=1" sizes="32x32" type="image/png">
+    <link rel="alternate icon" href="/favicon-16.png?v=1" sizes="16x16" type="image/png">
+
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="theme-color" content="#000000"/>
+    <meta name="description" content="Наша компания личной охраны и телохранителей ООО ЧОП «ФИЛ» ведёт приём заявок. Мы обеспечиваем персональное сопровождение, охрану встреч и мероприятий, оценку рисков и маршрутов, защиту дома и офиса и т.д."/>
+
+    <!-- iOS icon -->
+    <link rel="apple-touch-icon" href="/logo192.png"/>
+
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.json?v=2"/>
+
+    <!-- Ранние соединения к картам -->
+    <link rel="preconnect" href="https://yandex.ru" crossorigin>
+    <link rel="preconnect" href="https://api-maps.yandex.ru" crossorigin>
+
+    <!-- (Опционально) Ранние соединения к Метрике -->
+    <link rel="preconnect" href="https://mc.yandex.ru" crossorigin>
+    <link rel="preconnect" href="https://yastatic.net" crossorigin>
+
+    <title>ЧОП «ФИЛ» — личная охрана и телохранители в Саратове</title>
+    <meta name="application-name" content="ЧОП «ФИЛ»">
+    <meta name="apple-mobile-web-app-title" content="ЧОП «ФИЛ»">
+
+    <!-- ============ Open Graph / Messengers Preview ============ -->
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ЧОП «ФИЛ»">
+    <meta property="og:url" content="https://guardsar.ru/?share=v3">
+    <meta property="og:title" content="ЧОП «ФИЛ» — личная охрана и телохранители в Саратове">
+    <meta property="og:description" content="Персональная охрана, сопровождение, защита мероприятий. Лицензия, опыт, дискретность. Саратов и область.">
+
+    <!-- 1) квадрат — для компактных карточек ВК -->
+    <meta property="og:image" content="https://guardsar.ru/og/guardsar-square-1024-v4.jpg">
+    <meta property="og:image:secure_url" content="https://guardsar.ru/og/guardsar-square-1024-v4.jpg">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="1024">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Логотип ЧОП «ФИЛ»">
+
+    <!-- 2) широкая — для больших карточек/Телеги -->
+    <meta property="og:image" content="https://guardsar.ru/og/guardsar-1200x630-v4.jpg">
+    <meta property="og:image:secure_url" content="https://guardsar.ru/og/guardsar-1200x630-v4.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="ЧОП «ФИЛ»: личная охрана и телохранители в Саратове">
+
+    <!-- ============ Twitter Card (X) ============ -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ЧОП «ФИЛ» — личная охрана и телохранители в Саратове">
+    <meta name="twitter:description" content="Персональная охрана, сопровождение, защита мероприятий. Лицензия, опыт, дискретность.">
+    <meta name="twitter:image" content="https://guardsar.ru/og/guardsar-1200x630-v4.jpg">
+
+
+        <!-- Yandex.Metrika counter -->
+    <script>
+      (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        // защита от повторной загрузки
+        for (var j=0;j<document.scripts.length;j++){ if (document.scripts[j].src.indexOf(r)===0) return; }
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0];
+        k.async=1; k.src=r; a.parentNode.insertBefore(k,a);
+      })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=104682427', 'ym');
+
+      ym(104682427, 'init', {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+      });
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/104682427" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+
+  </head>
+  <body>
+    <!-- noscript-пиксель ДОЛЖЕН быть в body -->
+    <noscript><div><img src="https://mc.yandex.ru/watch/104682427" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+
+    <div id="root"></div>
+  </body>
+</html>

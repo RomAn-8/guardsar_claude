@@ -1,0 +1,309 @@
+/* ===============================
+   WHATCONSULTVET (О компании)
+   =============================== */
+
+.vet__whatconsultvet {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    background: var(--color-footer);
+
+    /* ff 3.6+ */
+    background: -moz-radial-gradient(circle at 100% 110%, rgba(27, 120, 222, 1) 4%, rgba(4, 44, 84, 1) 25%, rgba(4, 44, 84, 1) 96%, rgba(15, 66, 121, 1) 100%, rgba(15, 66, 121, 1) 100%);
+    /* safari 5.1+,chrome 10+ */
+    background: -webkit-radial-gradient(circle at 100% 110%, rgba(27, 120, 222, 1) 4%, rgba(4, 44, 84, 1) 25%, rgba(4, 44, 84, 1) 96%, rgba(15, 66, 121, 1) 100%, rgba(15, 66, 121, 1) 100%);
+    /* opera 11.10+ */
+    background: -o-radial-gradient(circle at 100% 110%, rgba(27, 120, 222, 1) 4%, rgba(4, 44, 84, 1) 25%, rgba(4, 44, 84, 1) 96%, rgba(15, 66, 121, 1) 100%, rgba(15, 66, 121, 1) 100%);
+    /* ie 10+ */
+    background: -ms-radial-gradient(circle at 100% 110%, rgba(27, 120, 222, 1) 4%, rgba(4, 44, 84, 1) 25%, rgba(4, 44, 84, 1) 96%, rgba(15, 66, 121, 1) 100%, rgba(15, 66, 121, 1) 100%);
+    /* global 92%+ browsers support */
+    background: radial-gradient(circle at 100% 110%, rgba(27, 120, 222, 1) 4%, rgba(4, 44, 84, 1) 25%, rgba(4, 44, 84, 1) 96%, rgba(15, 66, 121, 1) 100%, rgba(15, 66, 121, 1) 100%);
+}
+
+.vet__whatconsultvet-heading {
+    text-align: center;
+}
+
+.vet__whatconsultvet-heading h1 {
+    font-size: 34px;
+    line-height: 45px;
+    font-weight: 800;
+    font-family: var(--font-family);
+}
+
+.vet__whatconsultvet-content {
+    display: flex;
+    flex-direction: row;
+}
+
+.vet__whatconsultvet-content__list {
+    flex: 1.8;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-right: 1rem;
+    flex-direction: column;
+}
+
+.vet__whatconsultvet-content__list ul {
+    margin: 1rem 0 0 3rem;
+    font-family: var(--font-family);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 35px;
+    color: var(--color-text);
+}
+
+.vet__whatconsultvet-content__list li {
+    padding: 15px;
+}
+
+.vet__whatconsultvet-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: 7rem;
+}
+
+.vet__whatconsultvet-image img {
+    width: 100.245%;
+    height: 95.345%;
+}
+
+@media screen and (max-width: 1050px) {
+    .vet__whatconsultvet-content {
+        flex-direction: column;
+    }
+    .vet__whatconsultvet-image {
+        justify-content: center;
+        margin-top: 3rem;
+    }
+    .vet__whatconsultvet-image img {
+        width: 60%;
+        height: 60%;
+    }
+}
+
+@media screen and (max-width: 650px) {
+    .vet__whatconsultvet-content {
+        flex-direction: column;
+    }
+}
+
+@media screen and (max-width: 550px) {
+    .vet__whatconsultvet-heading h1 {
+        font-size: 22px;
+        line-height: 35px;
+    }
+    .vet__whatconsultvet-content__list ul {
+        font-size: 18px;
+        line-height: 24px;
+    }
+    .vet__whatconsultvet-content__list ul {
+        margin: 1rem 0 0 1rem;
+    }
+}
+
+@media screen and (max-width: 350px) {
+    .vet__whatconsultvet-heading h1 {
+        font-size: 20px;
+        line-height: 33px;
+    }
+    .vet__whatconsultvet-content__list ul {
+        font-size: 12px;
+        line-height: 18px;
+        margin: 1rem 0 0 0rem;
+    }
+}
+
+/* =========================================================
+   ДОПОЛНЕНИЯ ДЛЯ НОВОГО ТЕКСТА В БЛОКЕ "О КОМПАНИИ"
+   ========================================================= */
+
+.vet__subheading {
+  margin: 1.6rem 0 .8rem;
+  font-family: var(--font-family);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.25;
+  color: #E8F1FF;
+}
+
+.vet__paragraph {
+  margin: 0 0 1.2rem 0;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  line-height: 1.55;
+  max-width: 70ch;
+}
+
+.vet__whatconsultvet-content__list .vet__list {
+  margin: 1rem 0 0 3rem;
+  list-style: disc;
+}
+
+.vet__whatconsultvet-content__list .vet__list li::marker {
+  color: #3A8DFF;
+}
+
+.vet__whatconsultvet-content__list .vet__list li {
+  padding: 15px 0;
+}
+
+@media screen and (max-width: 1050px){
+  .vet__subheading{ font-size: 22px; }
+}
+
+@media screen and (max-width: 550px){
+  .vet__subheading{ font-size: 20px; }
+  .vet__paragraph{  font-size: 16px; }
+}
+
+@media screen and (max-width: 350px){
+  .vet__subheading{ font-size: 18px; }
+  .vet__paragraph{  font-size: 14px; }
+}
+
+/* Обтекание: картинка внутри текстовой колонки */
+.vet__wrap-image{
+  float: right;
+  max-width: 38%;
+  min-width: 220px;
+  margin: 0 0 .8rem 1.2rem;
+  display: block;
+}
+.vet__wrap-image img{
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+/* Чистка обтекания */
+.vet__whatconsultvet-content__list::after{
+  content:"";
+  display:block;
+  clear:both;
+}
+
+/* Размеры текста: абзацы и пункты списков = 20px */
+.vet__paragraph{
+  font-size: 20px;
+  line-height: 1.6;
+}
+.vet__whatconsultvet-content__list .vet__list li{
+  font-size: 20px;
+  line-height: 1.6;
+  padding: 10px 0;
+}
+
+/* Подзаголовки — отступ */
+.vet__subheading{
+  margin: 1.6rem 0 .8rem;
+}
+
+/* Адаптив: на узких убираем float и центрируем изображение */
+@media screen and (max-width: 1050px){
+  .vet__wrap-image{
+    float: none;
+    max-width: 80%;
+    margin: 0 auto 1rem;
+  }
+}
+@media screen and (max-width: 550px){
+  .vet__paragraph{ font-size: 18px; }
+  .vet__whatconsultvet-content__list .vet__list li{ font-size: 18px; }
+}
+@media screen and (max-width: 350px){
+  .vet__paragraph{ font-size: 16px; }
+  .vet__whatconsultvet-content__list .vet__list li{ font-size: 16px; }
+}
+
+/* ===== Исправляем поток для обтекания (float) ===== */
+
+/* вместо row/flex — обычный блок, чтобы float работал */
+.vet__whatconsultvet-content{
+  display:block;
+}
+
+/* сам текстовый столбец тоже делаем блочным */
+.vet__whatconsultvet-content__list{
+  display:block;
+  flex: unset;
+  align-items: unset;
+  justify-content: unset;
+}
+
+/* чуть больше воздуха после заголовка h1 */
+.vet__whatconsultvet-heading{
+  margin-bottom: 1.25rem;
+}
+
+/* абзацы — как у li: 20px и такой же левый отступ */
+.vet__paragraph{
+  font-size: 20px;
+  line-height: 1.6;
+  margin: 0 0 1.2rem 3rem;   /* левый отступ как у UL */
+  margin-top: 1.5rem;
+  max-width: 80ch;
+}
+
+/* пункты списка — уже есть 20px выше, оставим для верности */
+.vet__whatconsultvet-content__list .vet__list li{
+  font-size: 20px;
+  line-height: 1.6;
+  padding: 10px 0;
+}
+
+/* обтекание — повтор (не трогаем, чтобы не ломать порядок) */
+.vet__wrap-image{
+  float: right;
+  max-width: 38%;
+  min-width: 220px;
+  margin: 0 0 .8rem 1.2rem;
+  display: block;
+}
+.vet__wrap-image img{
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+/* чистим обтекание */
+.vet__whatconsultvet-content__list::after{
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* адаптив */
+@media (max-width: 1050px){
+  .vet__wrap-image{
+    float: none;
+    max-width: 80%;
+    margin: 0 auto 1rem;
+  }
+  .vet__paragraph{ margin-left: 1rem; }
+  .vet__whatconsultvet-content__list .vet__list{ margin-left: 1rem; }
+}
+@media (max-width: 550px){
+  .vet__paragraph{ font-size: 18px; }
+  .vet__whatconsultvet-content__list .vet__list li{ font-size: 18px; }
+}
+@media (max-width: 350px){
+  .vet__paragraph{ font-size: 16px; margin-left: 0; }
+  .vet__whatconsultvet-content__list .vet__list{ margin-left: 0; }
+  .vet__whatconsultvet-content__list .vet__list li{ font-size: 16px; }
+}
+
+/* ——— Мини-фикс списков: закрепляем шрифт/цвет/размер на LI ——— */
+.vet__whatconsultvet-content__list .vet__list,
+.vet__whatconsultvet-content__list .vet__list li{
+  font-family: var(--font-family);
+  font-weight: 400;
+  color: var(--color-text);
+  font-size: 20px;
+  line-height: 1.6;
+}

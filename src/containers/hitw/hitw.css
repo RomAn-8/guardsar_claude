@@ -1,0 +1,174 @@
+/* --- твои базовые стили (без изменений) --- */
+.vet__hitw {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+.vet__hitw-heading {
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-direction: column;
+  text-align: center;
+  margin: 0 0 2rem 5rem;
+}
+.vet__hitw-heading h1 {
+  font-family: var(--font-family);
+  font-style: normal;
+  font-weight: 800;
+  font-size: 62px;
+  line-height: 75px;
+  letter-spacing: -2.48px;
+  text-align: center;
+}
+.vet__hitw-container {
+  flex: 1.5;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-direction: column;
+}
+.vet__hitw-container ul { list-style-position: inside; }
+
+@media screen and (max-width: 861px) {
+  .vet__hitw { flex-direction: column; }
+  .vet__hitw-heading { margin: 0 0 2rem 0; }
+}
+@media screen and (max-width: 550px) {
+  .vet__hitw-heading h1 { font-size: 28px; line-height: 38px; }
+  .vet__hitw-container__feature { flex-direction: column; }
+}
+
+/* --- сетка карточек (ширина как в первом варианте) --- */
+.vet__price-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 1.5rem; /* от заголовка */
+  padding: 0;
+}
+
+/* карточка */
+.price-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25) inset, 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+.price-card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  transform: translateY(-2px);
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+/* заголовок карточки — размеры из первого варианта */
+.price-card__title {
+  margin: 0 0 6px 0;
+  font-family: var(--font-family);
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--h2-color, #dbeafe);
+}
+
+/* список c тремя пунктами — вместо абзаца */
+/* Список — компактные маркеры */
+.price-card__list {
+  margin: 14px 0 18px 0;
+  padding-left: 0;          /* убираем стандартный отступ UL */
+  list-style: none;         /* отключаем нативные маркеры */
+}
+
+.price-card__list li {
+  position: relative;
+  padding-left: 12px;       /* ← расстояние от точки до текста (уменьшил) */
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text, #cbd5e1);
+}
+
+/* Компактный вертикальный ритм между пунктами */
+.price-card__list li + li {
+  margin-top: 4px;
+}
+
+.price-card__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;                  /* точка вплотную к тексту */
+  top: 0.65em;              /* вертикальное выравнивание по строке */
+  width: 4px;               /* диаметр точки */
+  height: 4px;
+  border-radius: 50%;
+ background: #3A8DFF;
+  opacity: 0.95;
+}
+
+.price-card__list li::marker {
+  color: var(--h3-color, #93c5fd);
+}
+
+/* Кнопка в карточке — стиль как в Navbar */
+.vet__price-btn {
+  display: inline-flex;           /* как кнопка */
+  align-items: center;
+  justify-content: center;
+  gap: 8px;                       /* отступ между иконкой и текстом */
+  width: 100%;                    /* оставляем на всю ширину карточки */
+  padding: 0.5rem 1rem;           /* как в navbar.css */
+  color: #fff;                    /* как в navbar.css */
+  background: #ee1928;            /* как в navbar.css */
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 18px;                /* как в navbar.css */
+  line-height: 25px;              /* как в navbar.css */
+  border-radius: 5px;             /* как в navbar.css */
+  border: 0;
+  outline: none;
+  cursor: pointer;
+  text-decoration: none;          /* убрать подчёркивание у <a> */
+  text-transform: none;           /* без uppercase */
+  margin-top: auto;               /* прижать вниз карточки */
+}
+
+/* Иконка телефона — слегка уменьшить и выровнять */
+.vet__price-btn .phone-icon {
+  font-size: 1.1em;
+  transform: translateY(0.5px);
+}
+
+/* Адаптив — как в navbar.css: уменьшить размер на узких экранах */
+@media screen and (max-width: 582px) {
+  .vet__price-btn {
+    padding: 0.5rem 1rem;
+    font-size: 16px;
+    line-height: 24px;
+  }
+}
+
+/* (опционально) лёгкий hover/focus без тяжёлых эффектов */
+.vet__price-btn:hover { filter: brightness(0.98); }
+.vet__price-btn:active { transform: translateY(1px); }
+
+
+/* адаптив колонок */
+@media screen and (max-width: 1200px) {
+  .vet__price-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 861px) {
+  .vet__price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 550px) {
+  .vet__price-grid { grid-template-columns: 1fr; }
+  .price-card { padding: 22px; }
+}
+
+/* На узких экранах уменьшение до 14 px, как раньше */
+@media (max-width: 778px) {
+  .price-card__list li { font-size: 14px; }
+}

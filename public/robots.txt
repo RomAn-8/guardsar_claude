@@ -1,0 +1,5 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://guardsar.ru/sitemap.xml
+

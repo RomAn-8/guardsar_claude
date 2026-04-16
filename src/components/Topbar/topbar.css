@@ -1,0 +1,47 @@
+.topbar {
+  background: transparent; /* без черты/линий, как просил */
+  color: #D6E4FF;          /* спокойный светлый */
+  font-family: var(--font-family);
+  font-size: 16px;
+}
+
+.topbar__inner {
+  padding: 1rem 6rem 0rem;     /* подружим с твоими отступами секций */
+}
+
+.topbar__row {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  justify-content: flex-end; /* прижмём к правому краю над меню */
+}
+
+.topbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.95;
+  transition: opacity .2s ease, transform .2s ease;
+  color: inherit;
+}
+
+.topbar__item:hover { opacity: 1; transform: translateY(-1px); }
+
+.topbar__icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  opacity: .9;
+}
+
+.topbar__label--hidden {
+  /* подписи для иконок, если нужно скрыть на десктопе — оставим класс */
+}
+
+/* Адаптив: на узких экранах оставим только иконки,
+   чтобы «плашка» не мешала шапке */
+@media (max-width: 900px) {
+  .topbar__inner { padding: .3rem 2rem .2rem; }
+  .topbar__item span { display: none; }
+}

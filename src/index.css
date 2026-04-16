@@ -1,0 +1,49 @@
+/* index.css — Executive-Steel
+   Шрифт Manrope подключаем в public/index.html через <link>,
+   а не через @import (быстрее и стабильнее). */
+
+/* Глобальные настройки рендеринга шрифтов */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none; /* не “дорисовывать” bold/italic браузером */
+}
+
+body {
+  font-family: var(--font-family);
+}
+
+/* ====== Тема / переменные ====== */
+:root{
+  --font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto,
+                 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+
+  --gradient-text: linear-gradient(90deg,#EEF4FF 0%, #CBD8E8 52%, #8FA2B9 100%);
+
+  --ring-gradient: linear-gradient(90deg,#B7C6D8,#E6F1FF);
+  --portrait-hue:-12deg;
+  --portrait-sat:86%;
+  --portrait-bright:103%;
+  --portrait-contrast:108%;
+  --portrait-tint-opacity:.14;
+
+  --color-bg:#040C18;
+  --color-footer:#031B34;
+  --color-blog:#042c54;
+  --color-text:#81AFDD;
+  --color-subtext:#FF8A71;
+
+  --h2-color:#E2ECFA;
+  --h3-color:#BFCCE0;
+}
+
+/* ====== Утилиты ====== */
+.gradient__text{
+  background: var(--gradient-text);
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:transparent;
+}
+
+h2{color:var(--h2-color);}
+h3{color:var(--h3-color);}
